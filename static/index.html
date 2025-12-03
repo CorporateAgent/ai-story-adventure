@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Story Adventure</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="start-content">
+                <h1>AI Story Adventure</h1>
+                <p class="subtitle">Your choices, infinite possibilities</p>
+
+                <div class="prompt-input-container">
+                    <label for="storyPrompt">What story would you like to experience?</label>
+                    <textarea
+                        id="storyPrompt"
+                        placeholder="e.g., A detective solving a mystery in a cyberpunk city..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <button id="startBtn" class="btn btn-primary">Begin Adventure</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <h2 id="gameTitle">Story Title</h2>
+                <div class="turn-counter">Turn <span id="currentTurn">1</span>/5</div>
+            </div>
+
+            <div class="game-content">
+                <!-- Image Display -->
+                <div class="image-container">
+                    <img id="sceneImage" src="" alt="Scene" />
+                    <div class="image-loader" id="imageLoader">
+                        <div class="spinner"></div>
+                        <p>Generating scene...</p>
+                    </div>
+                </div>
+
+                <!-- Narrative Text -->
+                <div class="narrative-container">
+                    <p id="narrativeText"></p>
+                </div>
+
+                <!-- Choice Buttons -->
+                <div class="choices-container" id="choicesContainer">
+                    <button class="choice-btn" data-choice="0"></button>
+                    <button class="choice-btn" data-choice="1"></button>
+                    <button class="choice-btn" data-choice="2"></button>
+                </div>
+
+                <!-- End Screen Content -->
+                <div class="end-content" id="endContent" style="display: none;">
+                    <h3>The End</h3>
+                    <button id="restartBtn" class="btn btn-primary">Start New Adventure</button>
+                </div>
+            </div>
+
+            <!-- Loading Overlay -->
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+                <p id="loadingText">Generating your story...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
